@@ -29,6 +29,7 @@ def validate(line: str) -> None:
     assert "the third time" in line, "the turn needs its count"
     assert line.endswith("walked me halfway here."), "the warm payoff"
     assert line.count(",") == 2, "three beats, glance-readable"
+    assert len(line) == 115, "the tightened final length, no drift"
 
 
 def main() -> None:
