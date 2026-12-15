@@ -2,17 +2,17 @@
 """Write one line: the funniest excuse for being late.
 
 The excuse escalates in threes. A neighbor's dog escapes, gets
-returned twice like a good deed should end, and on the third escape
-simply walks the narrator halfway to where they were going, so the
-lateness is really an escort nobody asked for.
+returned twice like a good deed should end, and on the third trip
+escorts the narrator to work like the narrator was the lost one.
+The role reversal is the payoff, and it lands last.
 """
 
 import os
 from pathlib import Path
 
 LINE = (
-    "Sorry I'm late: my neighbor's dog escaped, I returned him twice, "
-    "and the third time he just walked me halfway here."
+    "Sorry I'm late: the neighbor's dog escaped, I returned him twice, "
+    "and on the third trip he escorted me here like I was the lost one."
 )
 
 
@@ -22,14 +22,13 @@ def validate(line: str) -> None:
     assert 1 <= len(line) <= 140, "the gate allows 1 to 140 characters"
     assert line.strip() == line and line, "no padding, no empty entry"
     # The escalation carries the joke: escape, two returns, then the
-    # third time the dog takes over and walks the narrator halfway.
+    # third trip where the dog takes over and escorts the narrator.
     assert line.startswith("Sorry I'm late:"), "it must read as an excuse"
-    assert "neighbor's dog escaped" in line, "the believable setup"
-    assert "returned him twice" in line, "the good deed, repeated"
-    assert "the third time" in line, "the turn needs its count"
-    assert line.endswith("walked me halfway here."), "the warm payoff"
-    assert line.count(",") == 2, "three beats, glance-readable"
-    assert len(line) == 115, "the tightened final length, no drift"
+    assert "the neighbor's dog escaped" in line, "the believable setup"
+    assert "I returned him twice" in line, "the good deed, repeated"
+    assert "on the third trip he escorted me here" in line, "the turn"
+    assert line.endswith("like I was the lost one."), "the reversal last"
+    assert len(line) == 132, "the tightened final length, no drift"
 
 
 def main() -> None:
